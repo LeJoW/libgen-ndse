@@ -1,6 +1,7 @@
 \input luaotfload.sty
 \directlua{ dofile('libgen/lua/libgen.lua') }
 \input libgen/fonts.tex
+\directlua{loadFontsList()}
 \input libgen/share.tex
 \input libgen/output.tex
 \input libgen/columns/iocols.tex

@@ -1,7 +1,12 @@
 import { Syllabifier } from "./Syllabifier.i";
 import { tonType, tons } from "./tons";
 
-type syllabSelection = { before: string[]; accent: string; after: string[] };
+type syllabSelection = {
+    before: string[];
+    accent: string;
+    weakPenultimate?: string;
+    after: string[];
+};
 
 export class PsalmBuilder {
     syllabifier: Syllabifier;
@@ -67,18 +72,22 @@ export class PsalmBuilder {
                 let { before: newBefore, accent, after } = this.getLastAccent(
                     before
                 );
+                let weakPenultimate: string | undefined;
                 if (
                     isAnticipated &&
                     accentsLeft === accents &&
                     after.length > 1
                 ) {
-                    const postTonic = after[0];
-                    accent += postTonic;
+                    weakPenultimate = after[0];
                     after = after.slice(1);
                 }
                 return rec(
-                    this.setUpPostTonicSyllabs({ before, accent, after }) +
-                        output,
+                    this.setUpPostTonicSyllabs({
+                        before,
+                        accent,
+                        weakPenultimate,
+                        after,
+                    }) + output,
                     accentsLeft - 1,
                     newBefore
                 );
@@ -136,12 +145,16 @@ export class PsalmBuilder {
     private setUpPostTonicSyllabs({
         before,
         accent,
+        weakPenultimate = "",
         after,
     }: syllabSelection): string {
         if (this.isSpirit({ before, accent, after })) {
             accent = this.accentuate(accent);
         }
-        return this.setSyllabStyle(accent, this.styles.bold) + after.join("");
+        return (
+            this.setSyllabStyle(accent + weakPenultimate, this.styles.bold) +
+            after.join("")
+        );
     }
 
     private setUpPreparationSyllabs(

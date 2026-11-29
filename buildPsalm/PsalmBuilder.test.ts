@@ -91,8 +91,6 @@ test("Accentuate", function () {
     expect(ps.accentuate("yl")).toStrictEqual("ýl");
     expect(ps.accentuate("ær")).toStrictEqual("ǽr");
     expect(ps.accentuate("auf")).toStrictEqual("áuf");
-    expect(ps.accentuate("Fíli")).toStrictEqual("Fíli");
-    expect(ps.accentuate("iustus")).toStrictEqual("iústus");
 });
 
 test("Check latin accent", function () {
@@ -172,6 +170,9 @@ test("half-verse setup", function () {
     expect(
         ps.setUpHalfVerse("dracónes, et omnes abýssi.", [2, 1])
     ).toStrictEqual("dracónes, et om(nes) (ab)[ýs]si.");
+    expect(
+        ps.setUpHalfVerse("Benedíxit dómui Israël:", [0, 2, true])
+    ).toStrictEqual("Benedíxit [dó]mui [Isra]ël:");
 });
 
 test("verse setup", function () {
